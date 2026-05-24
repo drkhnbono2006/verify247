@@ -1,0 +1,59 @@
+{
+  "fingerprint": {
+    "webdriverPresent": false,
+    "pluginCount": 5,
+    "languages": ["en-US", "en"],
+    "screenResolution": [1920, 1080],
+    "colorDepth": 24,
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "timezoneOffset": -420,
+    "touchSupport": false,
+    "webglRenderer": "ANGLE (Intel, Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1)",
+    "webglVendor": "Google Inc. (Intel)",
+    "canvasHash": "a1b2c3d4e5f6",
+    "automationProperties": [],
+    "headlessSignals": []
+  },
+  "behavior": {
+    "mouseMovements": [
+      {"x": 100, "y": 200, "t": 100},
+      {"x": 115, "y": 218, "t": 160},
+      {"x": 140, "y": 250, "t": 220},
+      {"x": 148, "y": 280, "t": 280},
+      {"x": 190, "y": 310, "t": 350},
+      {"x": 210, "y": 295, "t": 420},
+      {"x": 250, "y": 320, "t": 500},
+      {"x": 280, "y": 350, "t": 580},
+      {"x": 310, "y": 340, "t": 640},
+      {"x": 350, "y": 380, "t": 720}
+    ],
+    "clicks": [
+      {"x": 350, "y": 380, "t": 800, "target": "BUTTON.btn-primary"},
+      {"x": 200, "y": 150, "t": 2300, "target": "A.nav-link"},
+      {"x": 500, "y": 400, "t": 4100, "target": "BUTTON.submit"}
+    ],
+    "scrollEvents": [
+      {"y": 0, "t": 1000},
+      {"y": 150, "t": 1450},
+      {"y": 320, "t": 1830},
+      {"y": 500, "t": 2500}
+    ],
+    "keystrokes": [
+      {"t": 3000},
+      {"t": 3120},
+      {"t": 3280},
+      {"t": 3350},
+      {"t": 3520}
+    ],
+    "hoverBeforeClick": 3,
+    "totalInteractionTime": 4100
+  },
+  "honeypot": {
+    "hiddenFieldFilled": false,
+    "invisibleLinkClicked": false,
+    "trapFormSubmitted": false
+  },
+  "timestamp": 1700000000000,
+  "sessionId": "abc123def456"
+}

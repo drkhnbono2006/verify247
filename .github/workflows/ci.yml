@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install server dependencies
+        run: npm ci
+
+      - name: Type check server
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npm test
+
+      - name: Install frontend dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Type check frontend
+        working-directory: web
+        run: npx tsc --noEmit
+
+      - name: Build frontend
+        working-directory: web
+        run: npm run build
+
+      - name: Build client bundle
+        run: npx tsx client/build.ts

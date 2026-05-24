@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "dist/client",
+    "rootDir": "client/src",
+    "lib": ["ES2015", "DOM"],
+    "declaration": false
+  },
+  "include": ["client/src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Verification Demo</title>
+  <script src="/av.js"
+          data-endpoint="/api"
+          data-delay="3000"
+          data-block-action="none"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e0e0e0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 600px; padding: 40px; }
+    h1 { font-size: 2rem; margin-bottom: 8px; color: #fff; }
+    .subtitle { color: #888; margin-bottom: 32px; }
+    .status { padding: 16px 20px; border-radius: 8px; margin-bottom: 24px; font-weight: 500; }
+    .status.pending { background: #1a1a2e; border: 1px solid #333; }
+    .status.verified { background: #0a2e1a; border: 1px solid #1a5c3a; color: #4ade80; }
+    .status.blocked { background: #2e0a0a; border: 1px solid #5c1a1a; color: #f87171; }
+    button { background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-right: 12px; margin-bottom: 12px; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #333; cursor: not-allowed; }
+    pre { background: #111; padding: 16px; border-radius: 6px; margin-top: 16px; overflow-x: auto; font-size: 0.85rem; color: #a0a0a0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Verification</h1>
+    <p class="subtitle">This page is protected against AI agents</p>
+
+    <div id="status" class="status pending">Verifying...</div>
+
+    <button onclick="checkStatus()">Check Verification</button>
+    <button onclick="testProtectedAPI()">Test Protected API</button>
+
+    <pre id="output"></pre>
+  </div>
+
+  <script>
+    function log(msg) {
+      document.getElementById('output').textContent += msg + '\n';
+    }
+
+    function checkStatus() {
+      var av = window.__aiVerification;
+      var el = document.getElementById('status');
+      if (!av) {
+        el.className = 'status pending';
+        el.textContent = 'Verification script not loaded';
+        return;
+      }
+      if (av.verified) {
+        el.className = 'status verified';
+        el.textContent = 'Verified — you are human';
+        log('Token: ' + av.getToken().slice(0, 30) + '...');
+      } else {
+        el.className = 'status blocked';
+        el.textContent = 'Not verified';
+      }
+    }
+
+    function testProtectedAPI() {
+      var av = window.__aiVerification;
+      var token = av && av.getToken();
+      if (!token) {
+        log('Error: No verification token available');
+        return;
+      }
+      fetch('/api/protected-demo', {
+        headers: { 'x-av-token': token }
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(data) { log('Protected API response: ' + JSON.stringify(data)); })
+        .catch(function(e) { log('Error: ' + e.message); });
+    }
+
+    var pollId = setInterval(function() {
+      if (window.__aiVerification && window.__aiVerification.verified) {
+        checkStatus();
+        clearInterval(pollId);
+      }
+    }, 500);
+    setTimeout(function() { clearInterval(pollId); checkStatus(); }, 15000);
+  </script>
+</body>
+</html>

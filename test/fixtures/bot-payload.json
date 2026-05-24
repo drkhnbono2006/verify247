@@ -1,0 +1,33 @@
+{
+  "fingerprint": {
+    "webdriverPresent": true,
+    "pluginCount": 0,
+    "languages": [],
+    "screenResolution": [800, 600],
+    "colorDepth": 24,
+    "hardwareConcurrency": 2,
+    "timezoneOffset": 0,
+    "touchSupport": false,
+    "webglRenderer": "Google SwiftShader",
+    "webglVendor": "Google Inc.",
+    "canvasHash": "000000",
+    "automationProperties": ["__playwright", "__selenium_unwrapped"],
+    "headlessSignals": ["no_languages", "no_plugins_desktop", "default_headless_screen", "swiftshader"]
+  },
+  "behavior": {
+    "mouseMovements": [],
+    "clicks": [],
+    "scrollEvents": [],
+    "keystrokes": [],
+    "hoverBeforeClick": 0,
+    "totalInteractionTime": 0
+  },
+  "honeypot": {
+    "hiddenFieldFilled": false,
+    "invisibleLinkClicked": false,
+    "trapFormSubmitted": false
+  },
+  "challengeProof": "",
+  "timestamp": 1700000000000,
+  "sessionId": "bot-session-001"
+}

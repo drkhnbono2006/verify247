@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - DASH_JWT_SECRET=${DASH_JWT_SECRET:-dashboard-secret-change-me}
+      - CHALLENGE_SECRET=${CHALLENGE_SECRET:-challenge-secret}
+      - PORT=3000
+    restart: unless-stopped
